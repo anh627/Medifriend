@@ -900,7 +900,7 @@ function beep(type){
     if(!audioCtx) audioCtx = new AC();
     if(audioCtx.state === 'suspended') audioCtx.resume();
     const now = audioCtx.currentTime;
-    const play = (freq, start, dur, vol=0.06, shape='sine') => {
+    const play = (freq, start, dur, vol=0.6, shape='sine') => {
       const o = audioCtx.createOscillator(), g = audioCtx.createGain();
       o.type = shape; o.frequency.setValueAtTime(freq, now + start);
       g.gain.setValueAtTime(0.001, now + start);
